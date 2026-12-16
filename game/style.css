@@ -1,0 +1,323 @@
+/* Night Market Dragon shell: deep indigo page, glowing HUD, two framed
+   panels and an overlay card. Everything is sized to fit a 1280x800
+   screenshot with the counter readable at a glance. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #f6ecd8;
+  background:
+    radial-gradient(900px 480px at 50% -8%, rgba(199, 62, 78, 0.32), transparent 62%),
+    radial-gradient(760px 420px at 88% 108%, rgba(18, 131, 111, 0.28), transparent 60%),
+    linear-gradient(168deg, #150f33 0%, #1d1445 52%, #120b2a 100%);
+  display: flex;
+  justify-content: center;
+  padding: 18px 14px 22px;
+}
+
+#app {
+  width: min(1180px, 100%);
+}
+
+#hud {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  background: linear-gradient(180deg, rgba(46, 31, 86, 0.92), rgba(30, 20, 64, 0.94));
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  border-radius: 16px;
+  padding: 12px 18px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 233, 176, 0.22);
+}
+
+#title-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 218px;
+}
+
+#game-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  letter-spacing: 0.4px;
+  color: #ffe9b0;
+  text-shadow: 0 2px 14px rgba(255, 154, 60, 0.45);
+}
+
+#level-name {
+  margin-top: 3px;
+  font-size: 14.5px;
+  color: #cdbcf2;
+}
+
+#counter-box {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+#counter-big {
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+}
+
+#counter-big #found-count {
+  color: #37e08b;
+}
+
+#counter-left {
+  font-size: 16.5px;
+  font-weight: 650;
+  color: #ffd166;
+}
+
+#progress-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 5px;
+}
+
+#progress-dots .dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 209, 102, 0.65);
+  background: rgba(255, 209, 102, 0.12);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+#progress-dots .dot.found {
+  background: #37e08b;
+  border-color: #37e08b;
+  transform: scale(1.18);
+  box-shadow: 0 0 9px rgba(55, 224, 139, 0.8);
+}
+
+#par-bar {
+  height: 7px;
+  margin: 8px auto 0;
+  width: min(340px, 90%);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+#par-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #37e08b, #ffd166 68%, #ff5470);
+  transition: width 0.3s linear;
+}
+
+#stats-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 118px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 15.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: #b7a6e2;
+}
+
+.stat span:last-child {
+  font-weight: 750;
+  color: #ffffff;
+}
+
+#hud-buttons {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  color: #2a1a12;
+  background: linear-gradient(180deg, #ffd98a, #f0a84e);
+  border: 1px solid rgba(120, 66, 20, 0.55);
+  border-radius: 11px;
+  padding: 8px 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.panel-wrap {
+  text-align: center;
+}
+
+.panel-wrap canvas {
+  display: block;
+  width: min(560px, 46vw);
+  height: auto;
+  border-radius: 14px;
+  border: 3px solid rgba(255, 209, 102, 0.5);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.6);
+  cursor: crosshair;
+  background: #1b1440;
+}
+
+.panel-wrap figcaption {
+  margin-top: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #cdbcf2;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 6, 28, 0.55);
+  border-radius: 16px;
+  backdrop-filter: blur(2px);
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+#overlay-card {
+  width: min(520px, 92%);
+  text-align: center;
+  background: linear-gradient(180deg, rgba(52, 36, 96, 0.97), rgba(32, 22, 70, 0.97));
+  border: 1px solid rgba(255, 209, 102, 0.5);
+  border-radius: 20px;
+  padding: 30px 34px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+#overlay-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 33px;
+  color: #ffe9b0;
+  text-shadow: 0 2px 16px rgba(255, 154, 60, 0.5);
+}
+
+#overlay-text {
+  margin-top: 12px;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: #e6dbfa;
+  white-space: pre-line;
+}
+
+#overlay-stars {
+  margin-top: 10px;
+  font-size: 40px;
+  letter-spacing: 8px;
+  color: #ffd166;
+  text-shadow: 0 0 18px rgba(255, 209, 102, 0.75);
+  min-height: 8px;
+}
+
+#overlay-stars .dim {
+  color: rgba(255, 209, 102, 0.22);
+  text-shadow: none;
+}
+
+#overlay-buttons {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 11px;
+}
+
+#overlay-buttons button {
+  font-size: 16.5px;
+  padding: 11px 22px;
+  border-radius: 13px;
+}
+
+#overlay-buttons button.secondary {
+  background: linear-gradient(180deg, #4a3a7d, #372a63);
+  color: #f6ecd8;
+  border-color: rgba(255, 209, 102, 0.4);
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 26px;
+  margin-top: 13px;
+  font-size: 14.5px;
+  color: #b7a6e2;
+}
+
+#controls b {
+  color: #ffe9b0;
+}
+
+#message {
+  color: #ffd166;
+  font-weight: 650;
+}
+
+@media (max-width: 900px) {
+  #hud {
+    flex-wrap: wrap;
+  }
+
+  #stage {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .panel-wrap canvas {
+    width: min(560px, 94vw);
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Market Dragon: Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="title-block">
+      <h1 id="game-title">Night Market Dragon</h1>
+      <p id="level-name">Spot the Difference</p>
+    </div>
+    <div id="counter-box" aria-live="polite">
+      <div id="counter-big"><span id="found-count">0</span> of <span id="total-count">7</span> found</div>
+      <div id="counter-left"><span id="left-count">7</span> left to find</div>
+      <div id="progress-dots"></div>
+      <div id="par-bar" title="Par time"><div id="par-fill"></div></div>
+    </div>
+    <div id="stats-box">
+      <div class="stat"><span class="stat-label">Time</span><span id="timer">0:00</span></div>
+      <div class="stat"><span class="stat-label">Par</span><span id="par-time">2:00</span></div>
+      <div class="stat"><span class="stat-label">Mistakes</span><span id="mistakes">0</span></div>
+    </div>
+    <div id="hud-buttons">
+      <button id="hint-btn" type="button">Hint <span id="hints-left">(3)</span></button>
+      <button id="pause-btn" type="button">Pause</button>
+      <button id="restart-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <canvas id="panel-left" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel-wrap">
+      <canvas id="panel-right" width="560" height="420"></canvas>
+      <figcaption>Changed</figcaption>
+    </figure>
+
+    <section id="overlay" class="hidden">
+      <div id="overlay-card">
+        <h2 id="overlay-title">Night Market Dragon</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stars"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="controls">
+    <span>Click a difference on either picture to mark it.</span>
+    <span class="keys">Keys: <b>H</b> hint &middot; <b>R</b> restart &middot; <b>Esc</b> pause</span>
+    <span id="message" aria-live="polite"></span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
